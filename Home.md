@@ -18,6 +18,7 @@ begin
 end Main;
 ```
 
+
 # Adding entities to the world
 Now that the world is created, you need to add entities to it. Each type of entity has its own package. For now, there is only two: Circles and Rectangles. Each package comes with a Create member function returning an access to the entity. Here's how to create an entity of each type, with its parameters, and how to add it the world we created:
 ```ada
@@ -59,19 +60,22 @@ begin
 end Main;
 ```
 
+
 # Setting the world in motion and tracking entities
-Now that the world is full of entities, you just need to use the `Step` primitive on the World object. It will then make the entities evolve for `dt` seconds. The primitive `GetEntities` will return an array, a `EArray` containing accesses to all the entities. You just then to get their Coords and render !
+Now that the world is full of entities, you just need to use the `Step` primitive on the World object. It will then make the entities evolve for `dt` seconds. The primitive `GetEntities` will return an array, a `EArray` containing accesses to all the entities. You just then need to get their coordinates and render !
 ```ada
 loop
-    W1.Step;
+    W1.Step; -- Make the World evolve for dt seconds
     declare
-        Ents : Worlds.EArray := W1.GetEntities;
+        Ents : Worlds.EArray := W1.GetEntities; -- Get the entities array
     begin
         for I of Ents loop
             Put(if I.EntityType = Entities.EntRectangle then "Re" else "Ci");
-            Put_Line(+I.Coords);
+            Put_Line(+I.Coords); -- Displays the type and coordinates of each entity at that time 
         end loop;
-        delay 0.1;
+        delay dt; -- Delay for dt seconds
     end;
 end loop;
 ```
+
+Note however that this is a naive implementation, especially the `delay dt` part. Indeed, on a real computer, the `Step` primitive will take some time to execute, and this need to be accounted for for a realistic simulation.
