@@ -7,10 +7,13 @@ First, you need to create a World object (in the Worlds package), and initialize
 with Worlds;
 
 procedure Main is
+    -- Create the World object
     W1 : Worlds.World;
+    -- Frames per seconds desired
     fps : Float := 30;
     dt : Float := 1.0 / fps;
 begin
+    -- Initialize the world with its dt
     W1.Init(dt);
 end Main;
 ```
@@ -48,5 +51,10 @@ begin
                 Dim => (5.0, 10.0),  -- the (width, height) of the rectangle
                 Mass => 10.0,        -- the mass of the rectangle
                 Rest => 0.5);        -- the restitution factor, i.e. the "bounciness" of the rectangle
+
+    -- Add the Circle and the Rectangle to the World we created
+    W1.Add(C1);
+    W1.Add(R1);
+
 end Main;
 ```
