@@ -58,3 +58,20 @@ begin
 
 end Main;
 ```
+
+# Setting the world in motion and tracking entities
+Now that the world is full of entities, you just need to use the `Step` primitive on the World object. It will then make the entities evolve for `dt` seconds. The primitive `GetEntities` will return an array, a `EArray` containing accesses to all the entities. You just then to get their Coords and render !
+```ada
+loop
+    W1.Step;
+    declare
+        Ents : Worlds.EArray := W1.GetEntities;
+    begin
+        for I of Ents loop
+            Put(if I.EntityType = Entities.EntRectangle then "Re" else "Ci");
+            Put_Line(+I.Coords);
+        end loop;
+        delay 0.1;
+    end;
+end loop;
+```
