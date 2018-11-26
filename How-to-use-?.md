@@ -1,4 +1,4 @@
-Welcome to the AdaPhysics2D wiki! This will describe how to use it easily.
+Welcome to the AdaPhysics2D wiki! This will describe how to use the engine easily.
 
 # Creating a world
 First, you need to create an World object, and initialize it:
