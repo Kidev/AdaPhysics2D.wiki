@@ -2,7 +2,7 @@ Welcome to the AdaPhysics2D wiki! This will describe how to use the engine easil
 
 # Creating a world
 First, you need to create an World object, and initialize it:
-`
+```ada
 with Worlds;
 
 procedure Main is
@@ -11,4 +11,4 @@ procedure Main is
     dt : Float := 1.0 / fps;
 begin
     W1.Init(dt);
-`
+```
