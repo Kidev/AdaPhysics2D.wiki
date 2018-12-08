@@ -70,7 +70,7 @@ loop
     begin
         for E of Ents loop
             Put(if E.EntityType = Entities.EntRectangle then "Re" else "Ci");
-            Put_Line(+E.Coords); -- Displays the type and coordinates of each entity at that time 
+            Put_Line(+E.Coords); -- Displays the type and coordinates of each entity 
         end loop;
     end;
     delay dt; -- Delay for dt seconds
