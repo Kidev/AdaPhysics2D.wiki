@@ -25,6 +25,7 @@ Now that the world is created, you need to add entities to it. Each type of enti
 with Worlds;
 with Rectangles;
 with Circles;
+with Materials;
 
 procedure Main is
     W1 : Worlds.World;
@@ -37,21 +38,19 @@ begin
     
     -- Create a Circle
     C1 := Circles.Create(
-                Pos => (0.0, 5.0),   -- the (x, y) coordinates of the center of the circle
-                Vel => (0.0, 0.0),   -- the (x, y) initial speed of the circle
-                Grav => (0.0, 9.81), -- the (x, y) force field in which of the circle is
-                Mass => 10.0,        -- the mass of the circle 
-                Rest => 0.5,         -- the restitution factor, i.e. the "bounciness" of the circle 
-                Rad => 5.0);         -- the radius of the circle
+                Pos => (0.0, 5.0),        -- the (x, y) coordinates of the center of the circle
+                Vel => (0.0, 0.0),        -- the (x, y) initial speed of the circle
+                Grav => (0.0, 9.81),      -- the (x, y) force field in which of the circle is
+                Rad => 5.0                -- the radius of the circle
+                Mat => Materials.RUBBER); -- the material: further details later
 
     -- Create a Rectangle
     R1 := Rectangles.Create(
-                Pos => (0.0, 5.0),   -- the (x, y) coordinates of the bottom left corner of the rectangle
-                Vel => (0.0, 0.0),   -- the (x, y) initial speed of the rectangle
-                Grav => (0.0, 9.81), -- the (x, y) force field in which of the rectangle is
-                Dim => (5.0, 10.0),  -- the (width, height) of the rectangle
-                Mass => 10.0,        -- the mass of the rectangle
-                Rest => 0.5);        -- the restitution factor, i.e. the "bounciness" of the rectangle
+                Pos => (0.0, 5.0),        -- the (x, y) coordinates of the bottom left corner of the rectangle
+                Vel => (0.0, 0.0),        -- the (x, y) initial speed of the rectangle
+                Grav => (0.0, 9.81),      -- the (x, y) force field in which of the rectangle is
+                Dim => (5.0, 10.0),       -- the (width, height) of the rectangle
+                Mat => Materials.RUBBER); -- the material: further details later
 
     -- Add the Circle and the Rectangle to the World we created
     W1.Add(C1);
@@ -69,9 +68,9 @@ loop
     declare
         Ents : Worlds.EArray := W1.GetEntities; -- Get the entities array
     begin
-        for I of Ents loop
-            Put(if I.EntityType = Entities.EntRectangle then "Re" else "Ci");
-            Put_Line(+I.Coords); -- Displays the type and coordinates of each entity at that time 
+        for E of Ents loop
+            Put(if E.EntityType = Entities.EntRectangle then "Re" else "Ci");
+            Put_Line(+E.Coords); -- Displays the type and coordinates of each entity at that time 
         end loop;
         delay dt; -- Delay for dt seconds
     end;
@@ -79,3 +78,8 @@ end loop;
 ```
 
 Note however that this is a naive implementation, especially the `delay dt` part. Indeed, on a real computer, the `Step` primitive will take some time to execute, and this need to be accounted for for a realistic simulation.
+
+# Materials
+Each entity has a defined material type. Each material has specific values for the restitution factor (the bounciness), the density (from which, with the area, the mass is deduced), and for friction factors (static and dynamic). There are some predefined materials in materials.ads, but you can create your own ! A specific material is `Materials.STATIC`, which has a density of 0, which will result in an infinite mass: the entities with that material will never be affected by anything, so they'll make good borders or floors.
+
+On a side note, you can make any material static with the `SetStatic()` function.
