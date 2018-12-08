@@ -82,4 +82,24 @@ Note however that this is a naive implementation, especially the `delay dt` part
 # Materials
 Each entity has a defined material type. Each material has specific values for the restitution factor (the bounciness), the density (from which, with the area, the mass is deduced), and for friction factors (static and dynamic). There are some predefined materials in the Materials package, but you can create your own ! A specific material is `Materials.STATIC`, which has a density of 0, which will result in an infinite mass: the entities with that material will never be affected by anything, so they'll make good borders or floors.
 
-On a side note, you can make any material static with the `SetStatic()` function.
+```ada
+   type MaterialType is (MTConcrete, MTWood, MTSteel, MTRubber, MTIce, MTStatic);
+
+   type Material is record
+      MType : MaterialType;
+      Density : Float;
+      Restitution : Float;
+      StaticFriction : Float; -- on itself
+      DynamicFriction : Float; -- on itself
+   end record;
+   
+   CONCRETE : Material := (MTConcrete, 0.6, 0.3, 0.1, 0.05);
+   WOOD : Material := (MTWood, 0.3, 0.5, 0.1, 0.05);
+   STEEL : Material := (MTSteel, 1.2, 0.1, 0.1, 0.05);
+   RUBBER : Material := (MTRubber, 0.3, 0.8, 0.1, 0.05);
+   ICE : Material := (MTIce, 0.93, 0.3, 0.01, 0.001);
+   STATIC : Material := (MTStatic, 0.0, 1.0, 1.0, 1.0);
+   
+   -- allows you to transform any material into a static one
+   function SetStatic(This : Material) return Material;
+```
