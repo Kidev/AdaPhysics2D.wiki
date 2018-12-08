@@ -72,14 +72,14 @@ loop
             Put(if E.EntityType = Entities.EntRectangle then "Re" else "Ci");
             Put_Line(+E.Coords); -- Displays the type and coordinates of each entity at that time 
         end loop;
-        delay dt; -- Delay for dt seconds
     end;
+    delay dt; -- Delay for dt seconds
 end loop;
 ```
 
 Note however that this is a naive implementation, especially the `delay dt` part. Indeed, on a real computer, the `Step` primitive will take some time to execute, and this need to be accounted for for a realistic simulation.
 
 # Materials
-Each entity has a defined material type. Each material has specific values for the restitution factor (the bounciness), the density (from which, with the area, the mass is deduced), and for friction factors (static and dynamic). There are some predefined materials in materials.ads, but you can create your own ! A specific material is `Materials.STATIC`, which has a density of 0, which will result in an infinite mass: the entities with that material will never be affected by anything, so they'll make good borders or floors.
+Each entity has a defined material type. Each material has specific values for the restitution factor (the bounciness), the density (from which, with the area, the mass is deduced), and for friction factors (static and dynamic). There are some predefined materials in the Materials package, but you can create your own ! A specific material is `Materials.STATIC`, which has a density of 0, which will result in an infinite mass: the entities with that material will never be affected by anything, so they'll make good borders or floors.
 
 On a side note, you can make any material static with the `SetStatic()` function.
