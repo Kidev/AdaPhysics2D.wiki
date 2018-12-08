@@ -38,19 +38,19 @@ begin
     
     -- Create a Circle
     C1 := Circles.Create(
-                Pos => (0.0, 5.0),        -- the (x, y) coordinates of the center of the circle
-                Vel => (0.0, 0.0),        -- the (x, y) initial speed of the circle
-                Grav => (0.0, 9.81),      -- the (x, y) force field in which of the circle is
-                Rad => 5.0                -- the radius of the circle
-                Mat => Materials.RUBBER); -- the material: further details later
+        Pos => (0.0, 5.0),        -- the (x, y) coordinates of the center of the circle
+        Vel => (0.0, 0.0),        -- the (x, y) initial speed of the circle
+        Grav => (0.0, 9.81),      -- the (x, y) force field in which of the circle is
+        Rad => 5.0                -- the radius of the circle
+        Mat => Materials.RUBBER); -- the material: further details later
 
     -- Create a Rectangle
     R1 := Rectangles.Create(
-                Pos => (0.0, 5.0),        -- the (x, y) coordinates of the bottom left corner of the rectangle
-                Vel => (0.0, 0.0),        -- the (x, y) initial speed of the rectangle
-                Grav => (0.0, 9.81),      -- the (x, y) force field in which of the rectangle is
-                Dim => (5.0, 10.0),       -- the (width, height) of the rectangle
-                Mat => Materials.RUBBER); -- the material: further details later
+        Pos => (0.0, 5.0),        -- the (x, y) coordinates of the bottom left corner of the rectangle
+        Vel => (0.0, 0.0),        -- the (x, y) initial speed of the rectangle
+        Grav => (0.0, 9.81),      -- the (x, y) force field in which of the rectangle is
+        Dim => (5.0, 10.0),       -- the (width, height) of the rectangle
+        Mat => Materials.RUBBER); -- the material: further details later
 
     -- Add the Circle and the Rectangle to the World we created
     W1.Add(C1);
