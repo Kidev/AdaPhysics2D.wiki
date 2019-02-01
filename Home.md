@@ -1,4 +1,4 @@
-Welcome to the AdaPhysics2D wiki! This page describes how to use the engine easily.
+Welcome to the AdaPhysics2D wiki!
 
 # Links
 
